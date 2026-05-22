@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>عام من الحب | آلاء</title>
+  <!-- خطوط عربية رومانسية -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Reem+Kufi+Fun:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cairo', 'Reem Kufi Fun', sans-serif;
+      background: linear-gradient(135deg, #2d0b1c 0%, #5e1a3c 30%, #aa4f6b 70%, #e8a0b0 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+      margin: 0;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* جزيئات القلوب المتساقطة */
+    .hearts-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart-particle {
+      position: absolute;
+      color: rgba(255, 220, 230, 0.8);
+      font-size: 1.8rem;
+      animation: fall linear infinite;
+      user-select: none;
+      opacity: 0.7;
+      text-shadow: 0 0 12px #ffb6c1;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 0.9;
+      }
+      80% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(105vh) rotate(360deg);
+        opacity: 0.1;
+      }
+    }
+
+    /* الحاوية الرئيسية للصفحات */
+    .site-wrapper {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 850px;
+      background: rgba(255, 240, 245, 0.2);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 3.5rem;
+      padding: 2.2rem 1.8rem;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    /* شريط التنقل بين الصفحات */
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem 1.5rem;
+      margin-bottom: 2.5rem;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      border-radius: 5rem;
+      padding: 0.9rem 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #fff5f9;
+      cursor: pointer;
+      padding: 0.6rem 1.5rem;
+      border-radius: 3rem;
+      transition: all 0.4s ease;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+      background: rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+
+    .nav-btn i {
+      font-style: normal;
+      font-size: 1.3rem;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 215, 225, 0.5);
+      color: #3d0018;
+      text-shadow: none;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+    }
+
+    .nav-btn.active {
+      background: #ffd9e5;
+      color: #5c0f2b;
+      box-shadow: 0 0 20px #ffb6d1;
+      font-weight: 800;
+    }
+
+    /* المحتوى الديناميكي */
+    .page-content {
+      background: rgba(255, 248, 250, 0.25);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 2.8rem;
+      padding: 2rem 1.8rem;
+      min-height: 420px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      box-shadow: inset 0 0 25px rgba(255, 200, 220, 0.5);
+      animation: fadeInPage 0.7s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    @keyframes fadeInPage {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: #fff5fb;
+      text-align: center;
+      margin-bottom: 1.8rem;
+      text-shadow: 0 5px 15px #4a001f;
+      letter-spacing: 1px;
+      word-break: break-word;
+    }
+
+    .romantic-text {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #fff9fc;
+      line-height: 2.2rem;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 2rem 1.2rem;
+      border-radius: 2.5rem;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      margin: 0.8rem 0;
+    }
+
+    .emoji-big {
+      font-size: 3.5rem;
+      display: block;
+      margin: 1rem auto;
+      filter: drop-shadow(0 8px 12px black);
+      text-align: center;
+    }
+
+    .signature {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #ffe5f0;
+      text-shadow: 0 4px 10px #a13052;
+      margin-top: 1.5rem;
+      text-align: center;
+    }
+
+    .date-badge {
+      background: rgba(255, 220, 230, 0.3);
+      backdrop-filter: blur(10px);
+      border-radius: 4rem;
+      padding: 0.5rem 2rem;
+      display: inline-block;
+      margin: 1rem auto 0;
+      font-weight: 700;
+      color: #fff3f8;
+      border: 1px solid white;
+      font-size: 1.2rem;
+    }
+
+    .gallery-emoji {
+      font-size: 4rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.8rem;
+      margin: 2rem 0;
+    }
+
+    button {
+      background: #ffd0dd;
+      border: none;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      padding: 0.9rem 2rem;
+      border-radius: 3rem;
+      color: #4a0e24;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      margin: 0.5rem auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid white;
+    }
+
+    button:hover {
+      background: #ffe6f0;
+      transform: scale(1.04);
+      box-shadow: 0 15px 25px #00000050;
+    }
+
+    @media (max-width: 500px) {
+      .site-wrapper {
+        padding: 1.5rem 1rem;
+      }
+      h1 {
+        font-size: 2.2rem;
+      }
+      .romantic-text {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- قلوب متحركة في الخلفية -->
+<div class="hearts-container" id="heartsContainer"></div>
+
+<div class="site-wrapper">
+  <!-- أزرار التنقل -->
+  <div class="nav-links">
+    <button class="nav-btn active" data-page="home"><i>🏠</i> البداية</button>
+    <button class="nav-btn" data-page="letter"><i>💌</i> رسالة حب</button>
+    <button class="nav-btn" data-page="memories"><i>📸</i> ذكرياتنا</button>
+    <button class="nav-btn" data-page="promise"><i>💍</i> الوعد</button>
+  </div>
+
+  <!-- المحتوى الذي يتغير حسب الصفحة -->
+  <div class="page-content" id="dynamicContent">
+    <!-- يتم ملؤه عبر جافا سكريبت -->
+  </div>
+</div>
+
+<script>
+  (function() {
+    // --- بيانات الموقع الخاصة بـ آلاء ---
+    const fianceeName = "آلاء";
+    const yearText = "عام كامل من الدعوات والحب ❤️";
+    const fatihaDate = "٢٢ مايو ٢٠٢٥"; // يمكنك تعديل التاريخ حسب قراءتكم للفاتحة
+
+    // الصفحات (المحتوى الرومانسي)
+    const pages = {
+      home: {
+        title: `✨ ${fianceeName} يا أجمل قدر ✨`,
+        emoji: "🕌💖",
+        text: `اليوم يكمل عام على أحلى لحظة في حياتي...<br>لحظة ما قرأت فاتحتي عليكِ يا ${fianceeName}.<br>من يومها وأنا أدعو أن تكوني نصيبي الحلال.<br>كل نبضة في قلبي بتنطق باسمك.`,
+        signature: "أحبك يا روحي 🕊️",
+        extra: `<span class="date-badge">📅 ${fatihaDate}</span>`
+      },
+      letter: {
+        title: `رسالة من القلب إلى ${fianceeName}`,
+        emoji: "💌💞",
+        text: `حبيبتي ${fianceeName}،<br>من أول ما عرفتِ إنك الخير اللي ربنا بعتهولي.<br>فاتحتي معاكِ كانت بداية عمري الجديد.<br>وعد مني إني أفضل جمبك وأسعدك وأخليكِ تاج راسي.<br>أنتِ الأمان والحلم.`,
+        signature: "عاشقك للأبد 💘",
+        extra: `<div class="gallery-emoji">🌹💍💖🕋✨</div>`
+      },
+      memories: {
+        title: `ذكرياتنا الحلوة 🌸`,
+        emoji: "📸🎞️",
+        text: `لسه فاكر أول نظرة، وأول ضحكة، وأول مرة قلبي دق بسرعة.<br>فاتحتنا كانت أجمل ذكرى، وكل لحظة معاكِ ${fianceeName} بتزيد حبي.<br>مستني نملأ دنيتنا بذكريات أحلى وأحلى.`,
+        signature: "وذكرياتنا لسه مكملة 🥹✨",
+        extra: `<div class="gallery-emoji">🥰💑🌙💫🧸</div>`
+      },
+      promise: {
+        title: `الوعد يا ${fianceeName} 💍`,
+        emoji: "🤲💒",
+        text: `أوعدك قدام ربنا إني أحافظ عليكِ وأخاف عليكِ.<br>فاتحتنا كانت عهد، والجواز إن شاء الله قريب.<br>هفضل أحبك بكل ما فيا، وأسعد قلبك يا ${fianceeName}.<br>أنتِ الدعوة اللي استجابها ربي.`,
+        signature: "ولآخر العمر معاكِ 🌹",
+        extra: `<button onclick="alert('بحبك يا ${fianceeName} ❤️✨')">💖 اضغطي هنا يا روح القلب 💖</button>`
+      }
+    };
+
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const contentDiv = document.getElementById('dynamicContent');
+
+    // دالة عرض الصفحة حسب المفتاح
+    function renderPage(pageKey) {
+      const page = pages[pageKey];
+      if (!page) return;
+
+      // بناء HTML المحتوى مع الأنيميشن
+      const html = `
+        <div style="text-align:center;">
+          <span class="emoji-big">${page.emoji}</span>
+          <h1>${page.title}</h1>
+          <div class="romantic-text">
+            ${page.text}
+          </div>
+          <div class="signature">${page.signature}</div>
+          ${page.extra || ''}
+        </div>
+      `;
+      contentDiv.innerHTML = html;
+    }
+
+    // تغيير حالة الأزرار النشطة
+    function setActiveButton(activeBtn) {
+      navButtons.forEach(btn => btn.classList.remove('active'));
+      activeBtn.classList.add('active');
+    }
+
+    // ربط الأزرار بالأحداث
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const pageKey = this.dataset.page;
+        if (!pageKey) return;
+        renderPage(pageKey);
+        setActiveButton(this);
+      });
+    });
+
+    // عرض الصفحة الرئيسية تلقائياً
+    renderPage('home');
+
+    // ---- تأثير القلوب المتساقطة في الخلفية ----
+    function createHeartParticle() {
+      const container = document.getElementById('heartsContainer');
+      const heart = document.createElement('div');
+      heart.classList.add('heart-particle');
+      // رموز قلوب متنوعة
+      const heartIcons = ['❤️', '🩷', '💗', '💖', '💘', '💝', '💕', '🫶', '✨', '🌸'];
+      heart.textContent = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+      
+      // خصائص عشوائية
+      const leftPosition = Math.random() * 100;
+      const size = Math.random() * 2 + 1.2; // بين 1.2rem و 3.2rem
+      const duration = Math.random() * 8 + 6; // 6-14 ثانية
+      const delay = Math.random() * 5;
+      
+      heart.style.left = leftPosition + '%';
+      heart.style.fontSize = size + 'rem';
+      heart.style.animationDuration = duration + 's';
+      heart.style.animationDelay = delay + 's';
+      
+      container.appendChild(heart);
+      
+      // إزالة القلب بعد انتهاء الحركة لتوفير الذاكرة
+      setTimeout(() => {
+        if (heart && heart.parentNode === container) {
+          heart.remove();
+        }
+      }, (duration + delay) * 1000 + 500);
+    }
+
+    // إنشاء قلوب بشكل متكرر
+    function startHeartsRain() {
+      // إنشاء مجموعة أولى
+      for (let i = 0; i < 18; i++) {
+        setTimeout(() => createHeartParticle(), i * 180);
+      }
+      // كل فترة نضيف قلوب جديدة
+      setInterval(() => {
+        for (let i = 0; i < 4; i++) {
+          createHeartParticle();
+        }
+      }, 2000);
+    }
+
+    // تشغيل الأمطار القلبية
+    startHeartsRain();
+
+    // لمسة إضافية: لو المستخدم ضغط على زر الوعد مرتين تظهر رسالة
+    console.log(`موقع حب ${fianceeName} ❤️ عام من الفاتحة المباركة`);
+  })();
+</script>
+</body>
+</html>
